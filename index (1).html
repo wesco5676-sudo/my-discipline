@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>My Discipline</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--text:#eef4ff;--muted:#91a2ba;--line:#2b3a50;--accent:#70a7ff;--good:#35c98a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+body.light{--bg:#f2f5fa;--panel:#fff;--panel2:#eaf0f8;--text:#172235;--muted:#65748a;--line:#d6dfeb;--accent:#246fe5;--good:#138a5a}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}.side{height:100vh;position:sticky;top:0;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px;padding:4px 8px 18px}.brand span{color:var(--accent)}.nav{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:12px;font:inherit;cursor:pointer}.nav.active,.nav:hover{background:var(--panel2);color:var(--text)}.sidefoot{margin-top:auto;display:grid;gap:8px}.main{min-width:0;padding:22px clamp(12px,3vw,34px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.top h1{margin:0;font-size:24px}.sub{color:var(--muted);margin-top:4px}.tools{display:flex;gap:8px;flex-wrap:wrap}.btn,select,input{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;font:inherit}.btn{cursor:pointer}.btn.primary{background:var(--accent);color:white;border-color:transparent;font-weight:700}.month{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden}.monthhead{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.monthhead h2{margin:0;font-size:18px}.monthhead small{color:var(--muted)}.tablewrap{overflow-x:auto}.schedule{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content}.schedule th,.schedule td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:8px 5px;min-width:38px}.schedule th{position:sticky;top:0;background:var(--panel2);font-size:12px;color:var(--muted);z-index:1}.schedule .taskcol{position:sticky;left:0;z-index:2;text-align:left;min-width:150px;width:150px;background:var(--panel);padding:8px 10px}.schedule th.taskcol{z-index:3;background:var(--panel2)}.schedule td.weekend,.schedule th.weekend{border-right:3px solid var(--accent)}.schedule td button{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--good);font-size:17px;line-height:1;cursor:pointer;padding:0}.schedule td button:disabled{opacity:.28;cursor:not-allowed}.schedule td button.checked{background:var(--good);border-color:var(--good);color:#062719}.taskname{width:100%;min-width:125px;background:transparent;border:0;color:var(--text);outline:0;font:inherit}.taskname::placeholder{color:var(--muted)}.hint{color:var(--muted);font-size:12px;padding:12px 16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}.panel h3{margin:0 0 12px}.settingsrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.settingsrow label{min-width:110px;color:var(--muted)}.hidden{display:none}.profile-note{font-size:12px;color:var(--muted);line-height:1.5}.mobilebar{display:none}
+@media(max-width:700px){.app{display:block}.side{height:auto;position:sticky;top:0;z-index:10;border-right:0;border-bottom:1px solid var(--line);padding:9px 10px;display:flex;flex-direction:row;align-items:center;overflow-x:auto}.brand{font-size:16px;padding:5px 8px;white-space:nowrap}.nav{padding:9px 10px;white-space:nowrap}.sidefoot{display:flex;margin:0}.main{padding:15px 10px 35px}.top h1{font-size:20px}.sub{font-size:12px}.schedule .taskcol{min-width:125px;width:125px}.schedule th,.schedule td{min-width:35px;padding:7px 3px}.monthhead{padding:12px}.tools .btn{padding:8px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">MY <span>DISCIPLINE</span></div>
+ <button class="nav active" data-page="schedule" id="navSchedule">▦ <span data-i="schedule">Jadval</span></button>
+ <button class="nav" data-page="settings" id="navSettings">⚙ <span data-i="settings">Sozlamalar</span></button>
+ <button class="nav" data-page="profile" id="navProfile">◉ <span data-i="profile">Profil</span></button>
+ <div class="sidefoot"><button class="nav" id="themeQuick">☼ <span data-i="theme">Rejim</span></button></div>
+</aside>
+<main class="main">
+ <section id="schedulePage">
+  <div class="top"><div><h1 data-i="title">Mening intizomim</h1><div class="sub" data-i="subtitle">Har kuni kichik qadam, katta natija.</div></div><div class="tools"><button class="btn" id="todayBtn" data-i="today">Bugun</button></div></div>
+  <div id="months"></div>
+ </section>
+ <section id="settingsPage" class="hidden">
+  <div class="top"><div><h1 data-i="settings">Sozlamalar</h1><div class="sub" data-i="settingsSub">Ilovani o‘zingizga moslang.</div></div></div>
+  <div class="panel"><h3 data-i="appearance">Ko‘rinish</h3>
+   <div class="settingsrow"><label data-i="language">Til</label><select id="language"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+   <div class="settingsrow"><label data-i="display">Rejim</label><select id="theme"><option value="dark" data-i="dark">Tungi</option><option value="light" data-i="light">Kunduzgi</option></select></div>
+  </div>
+  <div class="panel"><h3 data-i="data">Ma’lumotlar</h3><button class="btn" id="exportBtn" data-i="export">Zaxira nusxasini yuklab olish</button><p class="profile-note" data-i="localNote">Hozircha ma’lumotlar ushbu telefonda saqlanadi. Boshqa telefonga avtomatik sinxronlash uchun keyin hisob va server ulash kerak bo‘ladi.</p></div>
+ </section>
+ <section id="profilePage" class="hidden">
+  <div class="top"><div><h1 data-i="profile">Profil</h1><div class="sub" data-i="profileSub">Shaxsiy profilingiz.</div></div></div>
+  <div class="panel"><h3 data-i="yourName">Ismingiz</h3><div class="settingsrow"><input id="username" placeholder="Ismingizni kiriting"><button class="btn primary" id="saveName" data-i="save">Saqlash</button></div><p class="profile-note" data-i="profileLocal">Bu oddiy mahalliy profil. Telefonlararo kirish va sinxronlash uchun alohida autentifikatsiya serveri kerak.</p></div>
+ </section>
+</main></div>
+<script>
+const today=new Date();today.setHours(0,0,0,0);
+const KEY='myDiscipline.v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+data.tasks=data.tasks||['Matematika — kamida 1 soat','Ish — kamida 1 soat','PUBG o‘ynamaslik','Reels ko‘rmaslik','22:00 da uxlash','05:00 da turish','Kitob o‘qish — 30 daqiqa','Zikr','Stretching va trenirovka — 1 soat'];
+data.checks=data.checks||{};data.lang=data.lang||'uz';data.theme=data.theme||'dark';data.name=data.name||'';
+const tr={
+uz:{schedule:'Jadval',settings:'Sozlamalar',profile:'Profil',theme:'Rejim',title:'Mening intizomim',subtitle:'Har kuni kichik qadam, katta natija.',today:'Bugun',settingsSub:'Ilovani o‘zingizga moslang.',appearance:'Ko‘rinish',language:'Til',display:'Rejim',dark:'Tungi',light:'Kunduzgi',data:'Ma’lumotlar',export:'Zaxira nusxasini yuklab olish',localNote:'Hozircha ma’lumotlar ushbu telefonda saqlanadi. Boshqa telefonga avtomatik sinxronlash uchun keyin hisob va server ulash kerak bo‘ladi.',profileSub:'Shaxsiy profilingiz.',yourName:'Ismingiz',save:'Saqlash',profileLocal:'Bu oddiy mahalliy profil. Telefonlararo kirish va sinxronlash uchun alohida autentifikatsiya serveri kerak.',tasks:'Bajarilishi kerak bo‘lgan ishlar',week:'Hafta',locked:'Kun tugagan — belgilash yopildi',taskPlaceholder:'Vazifani yozing…',add:'+ Vazifa qo‘shish'},
+ru:{schedule:'Расписание',settings:'Настройки',profile:'Профиль',theme:'Режим',title:'Моя дисциплина',subtitle:'Маленький шаг каждый день — большой результат.',today:'Сегодня',settingsSub:'Настройте приложение.',appearance:'Внешний вид',language:'Язык',display:'Режим',dark:'Ночной',light:'Дневной',data:'Данные',export:'Скачать резервную копию',localNote:'Пока данные хранятся на этом телефоне. Для синхронизации между устройствами позже понадобится аккаунт и сервер.',profileSub:'Ваш личный профиль.',yourName:'Ваше имя',save:'Сохранить',profileLocal:'Это локальный профиль. Для входа с разных телефонов и синхронизации нужен сервер авторизации.',tasks:'Список задач',week:'Неделя',locked:'День завершён — отметки закрыты',taskPlaceholder:'Введите задачу…',add:'+ Добавить задачу'},
+en:{schedule:'Schedule',settings:'Settings',profile:'Profile',theme:'Theme',title:'My Discipline',subtitle:'Small steps every day, big results.',today:'Today',settingsSub:'Customize your app.',appearance:'Appearance',language:'Language',display:'Mode',dark:'Dark',light:'Light',data:'Data',export:'Download backup',localNote:'For now, data is stored on this phone. Cross-device sync will require an account and a server later.',profileSub:'Your personal profile.',yourName:'Your name',save:'Save',profileLocal:'This is a local profile. Cross-device sign-in and sync require an authentication server.',tasks:'Tasks to complete',week:'Week',locked:'Day ended — marking is locked',taskPlaceholder:'Enter a task…',add:'+ Add task'}
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function t(k){return (tr[data.lang]||tr.uz)[k]||k}
+function applyPrefs(){document.body.classList.toggle('light',data.theme==='light');document.getElementById('language').value=data.lang;document.getElementById('theme').value=data.theme;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));document.getElementById('username').value=data.name}
+function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function render(){const root=document.getElementById('months');root.innerHTML='';const start=new Date(today.getFullYear(),0,1);for(let mi=0;mi<12;mi++){let y=start.getFullYear(),m=mi,days=new Date(y,m+1,0).getDate();let card=document.createElement('article');card.className='month';card.id='month-'+mi;let h=document.createElement('div');h.className='monthhead';h.innerHTML=`<h2>${new Intl.DateTimeFormat(data.lang==='uz'?'uz-UZ':data.lang==='ru'?'ru-RU':'en-US',{month:'long',year:'numeric'}).format(new Date(y,m,1))}</h2><small>${days} ${data.lang==='en'?'days':data.lang==='ru'?'дней':'kun'}</small>`;card.append(h);
+let wrap=document.createElement('div');wrap.className='tablewrap';let table=document.createElement('table');table.className='schedule';let thead=document.createElement('thead'),hr=document.createElement('tr');let first=document.createElement('th');first.className='taskcol';first.textContent=t('tasks');hr.append(first);
+for(let d=1;d<=days;d++){let th=document.createElement('th');let dt=new Date(y,m,d);th.innerHTML=`${d}<br><small>${new Intl.DateTimeFormat(data.lang==='uz'?'uz-UZ':data.lang==='ru'?'ru-RU':'en-US',{weekday:'short'}).format(dt)}</small>`;if(d%7===0&&d!==days)th.classList.add('weekend');hr.append(th)}thead.append(hr);table.append(thead);
+let body=document.createElement('tbody');data.tasks.forEach((task,ti)=>{let row=document.createElement('tr'),name=document.createElement('td');name.className='taskcol';let inp=document.createElement('input');inp.className='taskname';inp.value=task;inp.placeholder=t('taskPlaceholder');inp.addEventListener('change',()=>{data.tasks[ti]=inp.value;save()});name.append(inp);row.append(name);
+for(let d=1;d<=days;d++){let td=document.createElement('td');if(d%7===0&&d!==days)td.classList.add('weekend');let key=dateKey(y,m,d)+'_'+ti;let date=new Date(y,m,d);let past=date<today;let future=date>today;let b=document.createElement('button');b.type='button';b.textContent=data.checks[key]?'✔':'';b.classList.toggle('checked',!!data.checks[key]);b.disabled=past||future;b.title=past?t('locked'):future?'':t('tasks');b.addEventListener('click',()=>{if(dateKey(y,m,d)!==dateKey(today.getFullYear(),today.getMonth(),today.getDate()))return;data.checks[key]=!data.checks[key];save();b.textContent=data.checks[key]?'✔':'';b.classList.toggle('checked',!!data.checks[key])});td.append(b);row.append(td)}body.append(row)});table.append(body);wrap.append(table);card.append(wrap);
+let hint=document.createElement('div');hint.className='hint';hint.textContent=t('locked')+' · '+t('week')+': har 7 kundan keyin ajratuvchi chiziq';card.append(hint);root.append(card)}
+let add=document.createElement('button');add.className='btn';add.textContent=t('add');add.onclick=()=>{data.tasks.push('');save();render()};root.append(add)}
+function show(page){['schedule','settings','profile'].forEach(p=>{document.getElementById(p+'Page').classList.toggle('hidden',p!==page);document.querySelector(`[data-page="${p}"]`).classList.toggle('active',p===page)})}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+document.getElementById('themeQuick').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';save();applyPrefs()};
+document.getElementById('language').onchange=e=>{data.lang=e.target.value;save();applyPrefs();render()};
+document.getElementById('theme').onchange=e=>{data.theme=e.target.value;save();applyPrefs()};
+document.getElementById('todayBtn').onclick=()=>document.getElementById('month-'+today.getMonth()).scrollIntoView({behavior:'smooth',block:'start'});
+document.getElementById('saveName').onclick=()=>{data.name=document.getElementById('username').value;save();alert(data.lang==='ru'?'Сохранено':data.lang==='en'?'Saved':'Saqlandi')};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-discipline-backup.json';a.click();URL.revokeObjectURL(a.href)};
+applyPrefs();render();
+</script></body></html>
